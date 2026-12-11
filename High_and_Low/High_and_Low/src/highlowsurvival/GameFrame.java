@@ -31,16 +31,25 @@ public class GameFrame extends JFrame {
             cardLayout.show(mainPanel, "EVENT");
         });
 
-        mainPanel.add(homePanel, "HOME");
-        
-        JPanel eventPanel = new JPanel();
-        eventPanel.add(new javax.swing.JLabel("DAY 1"));
+        InitialPanel initialPanel = new InitialPanel(() -> {
+            cardLayout.show(mainPanel, "HIGHLOW");
+        });
 
-        mainPanel.add(eventPanel, "EVENT");
+        HighLowPanel highLowPanel = new HighLowPanel(gameManager);
+
+        mainPanel.add(homePanel, "HOME");
+        mainPanel.add(initialPanel, "EVENT");
+        mainPanel.add(highLowPanel, "HIGHLOW");
 
         add(mainPanel);
 
         // 最初はタイトル画面を表示
         cardLayout.show(mainPanel, "HOME");
+    }
+    
+    public static void main(String[] args) {
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            new GameFrame().setVisible(true);
+        });
     }
 }

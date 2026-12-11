@@ -27,6 +27,16 @@ public class HighLowManager {
     public List<Card> getAllCards() {
         return deck.getAllCards();
     }
+    
+ // カードがすでに引かれているか確認
+    public boolean isDrawn(Card card) {
+        return deck.isDrawn(card);
+    }
+    
+    // 山札を取得
+    public Deck getDeck() {
+        return deck;
+    }
 
     // 残りカード数
     public int getRemainingCount() {
