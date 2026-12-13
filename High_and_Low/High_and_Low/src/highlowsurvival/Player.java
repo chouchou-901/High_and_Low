@@ -110,10 +110,11 @@ public class Player {
 
     // 1日の終了時のステータス変化
     public void applyDayEndChanges() {
+
         changeHunger(-10);
         changeHydration(-15);
 
-        if (hunger + hydration < 40) {
+        if (hunger + hydration < 40 || hunger == 0 || hydration == 0) {
             changeHealth(-10);
         }
     }
@@ -214,5 +215,53 @@ public class Player {
     // ゲームオーバー判定
     public boolean isGameOver() {
         return health <= 0;
+    }
+    
+    // 食料を1個消費
+    public boolean useFood() {
+
+        if (purchasedFood > 0) {
+            purchasedFood--;
+        } else if (foundFood > 0) {
+            foundFood--;
+        } else if (stolenFood > 0) {
+            stolenFood--;
+        } else {
+            return false;
+        }
+
+        return true;
+    }
+
+    // 水を1個消費
+    public boolean useWater() {
+
+        if (purchasedWater > 0) {
+            purchasedWater--;
+        } else if (foundWater > 0) {
+            foundWater--;
+        } else if (stolenWater > 0) {
+            stolenWater--;
+        } else {
+            return false;
+        }
+
+        return true;
+    }
+
+    // 薬を1個消費
+    public boolean useMedicine() {
+
+        if (purchasedMedicine > 0) {
+            purchasedMedicine--;
+        } else if (foundMedicine > 0) {
+            foundMedicine--;
+        } else if (stolenMedicine > 0) {
+            stolenMedicine--;
+        } else {
+            return false;
+        }
+
+        return true;
     }
 }

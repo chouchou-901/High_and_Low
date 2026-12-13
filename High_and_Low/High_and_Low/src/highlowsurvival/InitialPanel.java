@@ -12,28 +12,30 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 public class InitialPanel extends JPanel {
+	private GameManager gameManager;
 
-    public InitialPanel(Runnable nextAction) {
+	private JLabel dayLabel;
+	private JLabel messageLabel;
+	private JLabel moneyLabel;
 
+	public InitialPanel(GameManager gameManager, Runnable nextAction) {
+
+		this.gameManager = gameManager;
         setLayout(new BorderLayout(20, 20));
         setBackground(new Color(245, 245, 245));
 
-        JLabel dayLabel = new JLabel("DAY 1", SwingConstants.CENTER);
+        dayLabel = new JLabel("", SwingConstants.CENTER);
         dayLabel.setFont(new Font("SansSerif", Font.BOLD, 36));
 
-        JLabel messageLabel = new JLabel(
-            "<html><center>"
-            + "サバイバル生活が始まる。<br>"
-            + "生き残るための最低限の物資を支給された。"
-            + "</center></html>",
-            SwingConstants.CENTER
-        );
+        messageLabel = new JLabel("", SwingConstants.CENTER);
         messageLabel.setFont(new Font("SansSerif", Font.PLAIN, 20));
 
         JPanel itemPanel = new JPanel(new GridLayout(1, 3, 20, 20));
         itemPanel.setBackground(new Color(245, 245, 245));
 
-        itemPanel.add(createItemLabel("所持金", "500円"));
+        JPanel moneyPanel = createItemLabel("所持金", gameManager.getPlayer().getMoney() + "円");
+        moneyLabel = (JLabel) moneyPanel.getComponent(1);
+        itemPanel.add(moneyPanel);
         itemPanel.add(createItemLabel("食糧・水・薬", "各1個"));
         itemPanel.add(createItemLabel("空腹・水分・体力", "各100"));
 
@@ -54,6 +56,7 @@ public class InitialPanel extends JPanel {
         add(dayLabel, BorderLayout.NORTH);
         add(messageLabel, BorderLayout.CENTER);
         add(bottomPanel, BorderLayout.SOUTH);
+        updateDisplay();
     }
 
     private JPanel createItemLabel(String name, String value) {
@@ -71,5 +74,19 @@ public class InitialPanel extends JPanel {
         panel.add(valueLabel);
 
         return panel;
+    }
+    
+    // 画面表示を更新
+    public void updateDisplay() {
+
+        dayLabel.setText("DAY " + gameManager.getDay());
+
+        messageLabel.setText(
+            "<html><center>"
+            + gameManager.getEventMessage()
+            + "</center></html>"
+        );
+
+        moneyLabel.setText(gameManager.getPlayer().getMoney() + "円");
     }
 }
