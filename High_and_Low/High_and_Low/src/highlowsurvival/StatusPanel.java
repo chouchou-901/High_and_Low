@@ -34,6 +34,7 @@ public class StatusPanel extends JPanel {
 
         this.gameManager = gameManager;
         this.nextDayAction = nextDayAction;
+        System.out.println("StatusPanel作成時の処理：" + nextDayAction);
 
         setLayout(new BorderLayout(10, 10));
         setBackground(new Color(245, 245, 245));
@@ -75,7 +76,7 @@ public class StatusPanel extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
 
         // 下部：アイテム選択と使用
-        JPanel bottomPanel = new JPanel(new GridLayout(3, 1, 5, 5));
+        JPanel bottomPanel = new JPanel(new GridLayout(4, 1, 5, 5));
 
         JPanel selectPanel = new JPanel(new GridLayout(1, 3, 5, 5));
 
@@ -119,7 +120,7 @@ public class StatusPanel extends JPanel {
         JButton nextDayButton = new JButton("翌日へ進む");
 
         nextDayButton.addActionListener(e -> {
-            nextDayAction.run();
+            this.nextDayAction.run();
         });
 
         bottomPanel.add(nextDayButton);
@@ -213,6 +214,7 @@ public class StatusPanel extends JPanel {
     
     // 翌日へ進む処理を設定
     public void setNextDayAction(Runnable nextDayAction) {
+        System.out.println("翌日処理を上書きします：" + nextDayAction);
         this.nextDayAction = nextDayAction;
     }
 }
