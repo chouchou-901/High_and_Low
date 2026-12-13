@@ -1,4 +1,3 @@
-
 package highlowsurvival;
 
 import java.awt.BorderLayout;
@@ -75,32 +74,71 @@ public class HighLowPanel extends JPanel {
         topPanel.add(nextButton, BorderLayout.EAST);
 
         // 左側のカード一覧
-     // 左側のカード一覧
-        cardListPanel = new JPanel(new GridLayout(13, 4, 2, 2));
+        cardListPanel = new JPanel(new GridLayout(14, 5, 2, 2));
         cardListPanel.setBackground(Color.WHITE);
         cardListPanel.setBorder(
                 BorderFactory.createTitledBorder("カード一覧"));
 
-        for (Card card : highLowManager.getAllCards()) {
+        // カード一覧の見出し
+        String[] suits = {"♠", "♥", "♦", "♣"};
 
-            JLabel label = new JLabel(
-                    card.getDisplayName(),
-                    SwingConstants.CENTER);
+        JLabel cornerLabel = new JLabel("強さ", SwingConstants.CENTER);
+        cornerLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        cornerLabel.setOpaque(true);
+        cornerLabel.setBackground(Color.LIGHT_GRAY);
+        cardListPanel.add(cornerLabel);
 
-            label.setFont(new Font("SansSerif", Font.BOLD, 14));
+        for (String suit : suits) {
 
-            if (card.getSuit().equals("♥") ||
-                    card.getSuit().equals("♦")) {
-                label.setForeground(Color.RED);
+            JLabel suitLabel = new JLabel(suit, SwingConstants.CENTER);
+            suitLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+            suitLabel.setOpaque(true);
+            suitLabel.setBackground(Color.LIGHT_GRAY);
+
+            if (suit.equals("♥") || suit.equals("♦")) {
+                suitLabel.setForeground(Color.RED);
             } else {
-                label.setForeground(Color.BLACK);
+                suitLabel.setForeground(Color.BLACK);
             }
 
-            label.setOpaque(true);
-            label.setBackground(Color.WHITE);
+            cardListPanel.add(suitLabel);
+        }
+        
+        // カードの強さ（Aが最強、2が最弱）
+        String[] ranks = {
+            "A", "K", "Q", "J", "10", "9", "8",
+            "7", "6", "5", "4", "3", "2"
+        };
 
-            cardLabels.add(label);
-            cardListPanel.add(label);
+        for (String rank : ranks) {
+
+            // 左端にカードの強さを表示
+            JLabel rankLabel = new JLabel(rank, SwingConstants.CENTER);
+            rankLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+            rankLabel.setOpaque(true);
+            rankLabel.setBackground(Color.LIGHT_GRAY);
+            cardListPanel.add(rankLabel);
+
+            // 4種類のマークを横に並べる
+            for (String suit : suits) {
+
+                JLabel label = new JLabel(
+                        rank + suit,
+                        SwingConstants.CENTER);
+
+                label.setFont(new Font("SansSerif", Font.BOLD, 14));
+                label.setOpaque(true);
+                label.setBackground(Color.WHITE);
+
+                if (suit.equals("♥") || suit.equals("♦")) {
+                    label.setForeground(Color.RED);
+                } else {
+                    label.setForeground(Color.BLACK);
+                }
+
+                cardLabels.add(label);
+                cardListPanel.add(label);
+            }
         }
 
         // 中央のカード表示
@@ -258,23 +296,46 @@ public class HighLowPanel extends JPanel {
     
     // 使用済みカードの表示を更新
     private void updateCardList() {
-
         java.util.List<Card> allCards = highLowManager.getAllCards();
 
-        for (int i = 0; i < allCards.size(); i++) {
+        String[] suits = {"♠", "♥", "♦", "♣"};
+        String[] ranks = {
+            "A", "K", "Q", "J", "10", "9", "8",
+            "7", "6", "5", "4", "3", "2"
+        };
 
-            Card card = allCards.get(i);
-            JLabel label = cardLabels.get(i);
+        for (Card card : allCards) {
+            int rankIndex = -1;
+            int suitIndex = -1;
+
+            for (int i = 0; i < ranks.length; i++) {
+                if (card.getRank().equals(ranks[i])) {
+                    rankIndex = i;
+                    break;
+                }
+            }
+
+            for (int i = 0; i < suits.length; i++) {
+                if (card.getSuit().equals(suits[i])) {
+                    suitIndex = i;
+                    break;
+                }
+            }
+
+            if (rankIndex == -1 || suitIndex == -1) {
+                continue;
+            }
+
+            int labelIndex = rankIndex * 4 + suitIndex;
+            JLabel label = cardLabels.get(labelIndex);
 
             if (highLowManager.isDrawn(card)) {
                 label.setForeground(Color.LIGHT_GRAY);
+            } else if (card.getSuit().equals("♥")
+                    || card.getSuit().equals("♦")) {
+                label.setForeground(Color.RED);
             } else {
-                if (card.getSuit().equals("♥") ||
-                        card.getSuit().equals("♦")) {
-                    label.setForeground(Color.RED);
-                } else {
-                    label.setForeground(Color.BLACK);
-                }
+                label.setForeground(Color.BLACK);
             }
         }
     }

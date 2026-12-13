@@ -27,11 +27,6 @@ public class GameFrame extends JFrame {
         cardLayout = new CardLayout();
         mainPanel = new JPanel(cardLayout);
 
-        // タイトル画面
-        HomePanel homePanel = new HomePanel(() -> {
-            cardLayout.show(mainPanel, "EVENT");
-        });
-
         InitialPanel initialPanel = new InitialPanel(gameManager, () -> {
             cardLayout.show(mainPanel, "HIGHLOW");
         });
@@ -52,16 +47,19 @@ public class GameFrame extends JFrame {
             statusPanel.updateDisplay();
             cardLayout.show(mainPanel, "STATUS");
         });
+        
+        HomePanel homePanel = new HomePanel(() -> {
+            gameManager.resetGame();
+            highLowPanel.resetDay();
+            initialPanel.updateDisplay();
+            cardLayout.show(mainPanel, "EVENT");
+        });
 
         // 翌日へ進む処理を設定
         statusPanel.setNextDayAction(() -> {
 
-            System.out.println("本来の翌日処理が実行された");
-
             // 1日の終了処理
             gameManager.endDay();
-            System.out.println("本来の翌日処理が実行された");
-            System.out.println("② 1日の終了処理完了");
 
             // ゲームオーバー判定
             if (gameManager.isGameOver()) {
@@ -75,7 +73,6 @@ public class GameFrame extends JFrame {
 
             // 翌日へ進む
             gameManager.nextDay();
-            System.out.println("③ 日付更新完了 DAY " + gameManager.getDay());
 
             // 100日目クリア判定
             if (gameManager.isGameClear()) {
@@ -93,7 +90,6 @@ public class GameFrame extends JFrame {
             // 翌日のイベント画面へ
             initialPanel.updateDisplay();
             cardLayout.show(mainPanel, "EVENT");
-            System.out.println("④ イベント画面へ移動");
         });
         
         mainPanel.add(shopPanel, "SHOP");

@@ -213,6 +213,9 @@ public class GameManager {
 
         day = 1;
         dailyHighLowIncome = 0;
+        foodPrice = 300;
+        waterPrice = 100;
+        medicinePrice = 500;
 
         gameOver = false;
         gameClear = false;

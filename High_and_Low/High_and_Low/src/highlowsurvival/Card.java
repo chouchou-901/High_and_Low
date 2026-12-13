@@ -1,4 +1,3 @@
-
 package highlowsurvival;
 
 public class Card {
