@@ -28,6 +28,9 @@ public class ShopPanel extends JPanel {
     private JPanel theftPanel;
     private JLabel stealRateLabel;
     private Runnable statusAction;
+    private JButton sellFoodButton;
+    private JButton sellWaterButton;
+    private JButton sellMedicineButton;
 
     public ShopPanel(GameManager gameManager, Runnable statusAction) {
         this.gameManager = gameManager;
@@ -36,7 +39,7 @@ public class ShopPanel extends JPanel {
         shopManager = new ShopManager(gameManager);
         
         // 盗み機能のパネル
-        theftPanel = new JPanel(new GridLayout(2, 1, 5, 5));
+        theftPanel = new JPanel(new GridLayout(3, 1, 5, 5));
         theftPanel.setBackground(Color.WHITE);
         theftPanel.setBorder(
                 BorderFactory.createTitledBorder("盗み"));
@@ -58,6 +61,34 @@ public class ShopPanel extends JPanel {
         theftButtonPanel.add(stealMedicineButton);
 
         theftPanel.add(theftButtonPanel);
+        
+     // 盗品の売却ボタン
+        JPanel sellButtonPanel = new JPanel(new GridLayout(1, 3, 5, 5));
+
+        sellFoodButton = new JButton("食糧を売る");
+        sellWaterButton = new JButton("水を売る");
+        sellMedicineButton = new JButton("薬を売る");
+
+        sellButtonPanel.add(sellFoodButton);
+        sellButtonPanel.add(sellWaterButton);
+        sellButtonPanel.add(sellMedicineButton);
+
+        theftPanel.add(sellButtonPanel);
+
+        // 食糧を売却
+        sellFoodButton.addActionListener(e -> {
+            sellItem(0);
+        });
+
+        // 水を売却
+        sellWaterButton.addActionListener(e -> {
+            sellItem(1);
+        });
+
+        // 薬を売却
+        sellMedicineButton.addActionListener(e -> {
+            sellItem(2);
+        });
         
         // 食糧を盗む
         stealFoodButton.addActionListener(e -> {
@@ -309,6 +340,46 @@ public class ShopPanel extends JPanel {
         moneyLabel.setText(
                 "所持金：" +
                 gameManager.getPlayer().getMoney() + "円");
+    }
+    
+ // 盗品を売却する
+    private void sellItem(int product) {
+
+        // 所持金が10円以上なら売却できない
+        if (gameManager.getPlayer().getMoney() >= 10) {
+            return;
+        }
+
+        // 売却処理
+        boolean success = shopManager.sell(product);
+
+        if (success) {
+
+            String itemName = "";
+
+            if (product == 0) {
+                itemName = "食糧";
+            } else if (product == 1) {
+                itemName = "水";
+            } else if (product == 2) {
+                itemName = "薬";
+            }
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    itemName + "を売却した！");
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "売却できる盗品がありません！");
+        }
+
+        // 所持金表示を更新
+        moneyLabel.setText(
+                "所持金：" +
+                gameManager.getPlayer().getMoney() + "円");
+
+        updateTheftPanel();
     }
     
     // 盗みパネルの表示を更新
