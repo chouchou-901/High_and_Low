@@ -34,6 +34,9 @@ public class ShopPanel extends JPanel {
     private JLabel healthStatusLabel;
     private JLabel hungerStatusLabel;
     private JLabel hydrationStatusLabel;
+    private JLabel foodCountLabel;
+    private JLabel waterCountLabel;
+    private JLabel medicineCountLabel;
 
     public ShopPanel(GameManager gameManager, Runnable statusAction) {
         this.gameManager = gameManager;
@@ -273,9 +276,27 @@ public class ShopPanel extends JPanel {
         hungerStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
         hydrationStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
 
-        statusPanel.add(healthStatusLabel);
         statusPanel.add(hungerStatusLabel);
         statusPanel.add(hydrationStatusLabel);
+        statusPanel.add(healthStatusLabel);
+        
+     // 所持品表示パネル
+        JPanel itemPanel = new JPanel(new GridLayout(3, 1, 5, 5));
+        itemPanel.setBackground(Color.WHITE);
+        itemPanel.setBorder(
+                BorderFactory.createTitledBorder("所持品"));
+
+        foodCountLabel = new JLabel("", SwingConstants.CENTER);
+        waterCountLabel = new JLabel("", SwingConstants.CENTER);
+        medicineCountLabel = new JLabel("", SwingConstants.CENTER);
+
+        foodCountLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+        waterCountLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+        medicineCountLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+
+        itemPanel.add(foodCountLabel);
+        itemPanel.add(waterCountLabel);
+        itemPanel.add(medicineCountLabel);
 
         // ステータスを表示
         updateStatusDisplay();
@@ -289,7 +310,14 @@ public class ShopPanel extends JPanel {
         // 画面に配置
         add(topPanel, BorderLayout.NORTH);
         add(centerPanel, BorderLayout.CENTER);
-        add(statusPanel, BorderLayout.EAST);
+     // ステータスと所持品をまとめるパネル
+        JPanel rightPanel = new JPanel(new GridLayout(2, 1, 5, 10));
+        rightPanel.setBackground(Color.WHITE);
+
+        rightPanel.add(statusPanel);
+        rightPanel.add(itemPanel);
+
+        add(rightPanel, BorderLayout.EAST);
 
         // 購入完了ボタン
         JButton finishButton = new JButton("購入完了");
@@ -465,11 +493,15 @@ public class ShopPanel extends JPanel {
         repaint();
     }
     
- // ステータス表示を更新
+ // ステータスと所持品の表示を更新
     public void updateStatusDisplay() {
 
         Player player = gameManager.getPlayer();
+        
+     // 所持金
+        moneyLabel.setText("所持金：" + player.getMoney() + "円");
 
+        // ステータス
         healthStatusLabel.setText(
                 "体力：" + player.getHealth()
                 + " / " + player.getMaxHealth());
@@ -481,5 +513,10 @@ public class ShopPanel extends JPanel {
         hydrationStatusLabel.setText(
                 "水分量：" + player.getHydration()
                 + " / " + player.getMaxHydration());
+
+        // 所持品
+        foodCountLabel.setText("食糧：" + player.getFood() + "個");
+        waterCountLabel.setText("水：" + player.getWater() + "個");
+        medicineCountLabel.setText("薬：" + player.getMedicine() + "個");
     }
 }

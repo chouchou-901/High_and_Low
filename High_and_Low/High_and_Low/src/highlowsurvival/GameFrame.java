@@ -42,6 +42,8 @@ public class GameFrame extends JFrame {
 
         HighLowPanel highLowPanel = new HighLowPanel(gameManager, () -> {
             shopPanel.updateTheftPanel();
+            shopPanel.updateStatusDisplay();
+            statusPanel.updateDisplay();
             cardLayout.show(mainPanel, "SHOP");
         });
         

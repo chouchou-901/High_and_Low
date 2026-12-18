@@ -76,7 +76,7 @@ public class StatusPanel extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
 
         // 下部：アイテム選択と使用
-        JPanel bottomPanel = new JPanel(new GridLayout(4, 1, 5, 5));
+        JPanel bottomPanel = new JPanel(new GridLayout(2, 1, 5, 5));
 
         JPanel selectPanel = new JPanel(new GridLayout(1, 3, 5, 5));
 
@@ -108,13 +108,9 @@ public class StatusPanel extends JPanel {
         useButton.addActionListener(e -> useItem());
 
         bottomPanel.add(selectPanel);
-        bottomPanel.add(useButton);
-        
-        JButton backButton = new JButton("戻る");
 
-        backButton.addActionListener(e -> backAction.run());
-
-        bottomPanel.add(backButton);
+        JPanel actionPanel = new JPanel(new GridLayout(1, 2, 10, 5));
+        actionPanel.add(useButton);
         
         // 翌日へ進むボタン
         JButton nextDayButton = new JButton("翌日へ進む");
@@ -123,7 +119,8 @@ public class StatusPanel extends JPanel {
             this.nextDayAction.run();
         });
 
-        bottomPanel.add(nextDayButton);
+        actionPanel.add(nextDayButton);
+        bottomPanel.add(actionPanel);
 
         add(bottomPanel, BorderLayout.SOUTH);
 
