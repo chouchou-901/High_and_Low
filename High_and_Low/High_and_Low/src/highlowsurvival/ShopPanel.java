@@ -322,18 +322,58 @@ public class ShopPanel extends JPanel {
             return;
         }
 
+     // 盗む前の最大ステータスを記録
+        int beforeHealth = gameManager.getPlayer().getMaxHealth();
+        int beforeHunger = gameManager.getPlayer().getMaxHunger();
+        int beforeHydration = gameManager.getPlayer().getMaxHydration();
+
         // 盗みの成功判定
         boolean success = shopManager.steal(product);
 
         // 結果を表示
         if (success) {
+
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "盗み成功！");
+
         } else {
+
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "盗み失敗！");
+
+            String message = "";
+
+            // 最大体力の減少を確認
+            if (gameManager.getPlayer().getMaxHealth() < beforeHealth) {
+                message += "最大体力が"
+                        + (beforeHealth - gameManager.getPlayer().getMaxHealth())
+                        + "減少した！\n";
+            }
+
+            // 最大空腹度の減少を確認
+            if (gameManager.getPlayer().getMaxHunger() < beforeHunger) {
+                message += "最大空腹度が"
+                        + (beforeHunger - gameManager.getPlayer().getMaxHunger())
+                        + "減少した！\n";
+            }
+
+            // 最大水分量の減少を確認
+            if (gameManager.getPlayer().getMaxHydration() < beforeHydration) {
+                message += "最大水分量が"
+                        + (beforeHydration - gameManager.getPlayer().getMaxHydration())
+                        + "減少した！\n";
+            }
+
+            // 最大ステータスが減少していた場合だけ表示
+            if (!message.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        message,
+                        "罰則",
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
         }
 
         // 所持金表示を更新
