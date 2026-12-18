@@ -32,7 +32,7 @@ public class GameFrame extends JFrame {
         });
 
         StatusPanel statusPanel = new StatusPanel(gameManager, () -> {
-            cardLayout.show(mainPanel, "HIGHLOW");
+            cardLayout.show(mainPanel, "SHOP");
         }, () -> {});
 
         ShopPanel shopPanel = new ShopPanel(gameManager, () -> {
@@ -43,9 +43,6 @@ public class GameFrame extends JFrame {
         HighLowPanel highLowPanel = new HighLowPanel(gameManager, () -> {
             shopPanel.updateTheftPanel();
             cardLayout.show(mainPanel, "SHOP");
-        }, () -> {
-            statusPanel.updateDisplay();
-            cardLayout.show(mainPanel, "STATUS");
         });
         
         HomePanel homePanel = new HomePanel(() -> {

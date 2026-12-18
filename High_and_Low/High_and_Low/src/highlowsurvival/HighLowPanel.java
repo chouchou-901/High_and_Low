@@ -33,7 +33,7 @@ public class HighLowPanel extends JPanel {
     private JPanel cardListPanel;
     private java.util.List<JLabel> cardLabels;
 
-    public HighLowPanel(GameManager gameManager, Runnable shopAction, Runnable statusAction) {
+    public HighLowPanel(GameManager gameManager, Runnable shopAction) {
 
         this.gameManager = gameManager;
         this.shopAction = shopAction;
@@ -46,9 +46,6 @@ public class HighLowPanel extends JPanel {
         // 上部の情報表示
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(Color.WHITE);
-
-        JButton statusButton = new JButton("ステータス");
-        statusButton.addActionListener(e -> statusAction.run());
 
         JPanel infoPanel = new JPanel(new GridLayout(1, 3));
         infoPanel.setBackground(Color.WHITE);
@@ -73,7 +70,6 @@ public class HighLowPanel extends JPanel {
             shopAction.run();
         });
 
-        topPanel.add(statusButton, BorderLayout.WEST);
         topPanel.add(infoPanel, BorderLayout.CENTER);
         topPanel.add(nextButton, BorderLayout.EAST);
 
