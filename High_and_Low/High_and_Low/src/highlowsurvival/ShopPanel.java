@@ -264,11 +264,30 @@ public class ShopPanel extends JPanel {
                 "合計：" + shopManager.getCartTotal() + "円");
     }
     
-    // 盗みを実行する
+ // 盗みを実行する
     private void stealItem(int product) {
 
         // 所持金が10円以上なら実行しない
         if (gameManager.getPlayer().getMoney() >= 10) {
+            return;
+        }
+
+        // すでに盗んだアイテムか確認
+        if (gameManager.isTheftUsedToday(product)) {
+
+            String itemName = "";
+
+            if (product == 0) {
+                itemName = "食糧";
+            } else if (product == 1) {
+                itemName = "水";
+            } else if (product == 2) {
+                itemName = "薬";
+            }
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "このアイテムはもう盗めない！");
             return;
         }
 

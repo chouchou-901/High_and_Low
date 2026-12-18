@@ -87,11 +87,15 @@ public class ShopManager {
         return 100 - gameManager.getDay();
     }
 
-    // 盗みを実行
     public boolean steal(int product) {
 
         // 所持金が10円以上なら盗めない
         if (gameManager.getPlayer().getMoney() >= 10) {
+            return false;
+        }
+
+        // アイテムごとに1日1回まで
+        if (!gameManager.tryUseTheft(product)) {
             return false;
         }
 

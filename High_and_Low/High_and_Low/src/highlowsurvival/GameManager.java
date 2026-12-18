@@ -25,6 +25,11 @@ public class GameManager {
     // ゲーム状態
     private boolean gameOver = false;
     private boolean gameClear = false;
+    
+    // 今日、各アイテムを盗んだか
+    private boolean foodTheftUsedToday = false;
+    private boolean waterTheftUsedToday = false;
+    private boolean medicineTheftUsedToday = false;
 
     public GameManager() {
         player = new Player();
@@ -112,6 +117,48 @@ public class GameManager {
         } else {
             medicineEvent();
         }
+    }
+    
+    // アイテムごとに1日1回まで盗める
+    public boolean tryUseTheft(int product) {
+
+        if (product == 0) {
+            if (foodTheftUsedToday) {
+                return false;
+            }
+            foodTheftUsedToday = true;
+            return true;
+
+        } else if (product == 1) {
+            if (waterTheftUsedToday) {
+                return false;
+            }
+            waterTheftUsedToday = true;
+            return true;
+
+        } else if (product == 2) {
+            if (medicineTheftUsedToday) {
+                return false;
+            }
+            medicineTheftUsedToday = true;
+            return true;
+        }
+
+        return false;
+    }
+    
+ // アイテムが今日すでに盗まれているか確認
+    public boolean isTheftUsedToday(int product) {
+
+        if (product == 0) {
+            return foodTheftUsedToday;
+        } else if (product == 1) {
+            return waterTheftUsedToday;
+        } else if (product == 2) {
+            return medicineTheftUsedToday;
+        }
+
+        return false;
     }
 
     // 価格変動イベント
@@ -203,6 +250,11 @@ public class GameManager {
         }
 
         day++;
+
+        foodTheftUsedToday = false;
+        waterTheftUsedToday = false;
+        medicineTheftUsedToday = false;
+
         startDay();
     }
 
