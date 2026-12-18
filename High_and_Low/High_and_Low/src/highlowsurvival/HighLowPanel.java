@@ -510,10 +510,25 @@ public class HighLowPanel extends JPanel {
             nextCardLabel.setText("？");
             nextCardLabel.setForeground(Color.BLACK);
 
-            // 所持金表示を更新
-            moneyLabel.setText(
-                    "所持金：" +
-                    gameManager.getPlayer().getMoney() + "円");
+         // 所持金表示を更新
+            int money = gameManager.getPlayer().getMoney();
+
+            moneyLabel.setText("所持金：" + money + "円");
+
+            // 所持金が0円になった場合
+            if (money <= 0) {
+
+                javax.swing.JOptionPane.showMessageDialog(
+                        this,
+                        "所持金が0円になりました。\nショップで盗みを試してみましょう！",
+                        "所持金不足",
+                        javax.swing.JOptionPane.WARNING_MESSAGE
+                );
+
+                // ショップ画面へ移動
+                shopAction.run();
+                return;
+            }
 
             // BETが所持金を超えた場合は減額
             if (bet > gameManager.getPlayer().getMoney()) {
