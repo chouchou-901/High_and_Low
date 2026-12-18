@@ -67,7 +67,11 @@ public class HighLowPanel extends JPanel {
         infoPanel.add(moneyLabel);
         infoPanel.add(timeLabel);
 
-        JButton nextButton = new JButton("次へ");
+        JButton nextButton = new JButton("ショップへ");
+
+        nextButton.addActionListener(e -> {
+            shopAction.run();
+        });
 
         topPanel.add(statusButton, BorderLayout.WEST);
         topPanel.add(infoPanel, BorderLayout.CENTER);
@@ -231,28 +235,33 @@ public class HighLowPanel extends JPanel {
 
         JButton betDownButton = new JButton("BET -10");
         JButton betUpButton = new JButton("BET +10");
+        JButton betMinButton = new JButton("MIN");
+        JButton betMaxButton = new JButton("MAX");
 
         betLabel = new JLabel("BET：0円");
         betLabel.setFont(
                 new Font("SansSerif", Font.BOLD, 20));
 
-     // BETを10円減らす
+        // BETを10円減らす
         betDownButton.addActionListener(e -> {
-        	if (businessClosed) {
-        	    return;
-        	}
+            if (businessClosed) {
+                return;
+            }
+
             if (bet >= 10) {
                 bet -= 10;
             }
+
             advanceTime();
             updateBetLabel();
         });
 
         // BETを10円増やす
         betUpButton.addActionListener(e -> {
-        	if (businessClosed) {
-        	    return;
-        	}
+            if (businessClosed) {
+                return;
+            }
+
             int money = gameManager.getPlayer().getMoney();
 
             if (bet + 10 <= money) {
@@ -264,10 +273,36 @@ public class HighLowPanel extends JPanel {
             advanceTime();
             updateBetLabel();
         });
-        
+
+        // BETを最低額にする
+        betMinButton.addActionListener(e -> {
+            if (businessClosed) {
+                return;
+            }
+
+            bet = Math.min(10, gameManager.getPlayer().getMoney());
+
+            advanceTime();
+            updateBetLabel();
+        });
+
+        // BETを最大額にする
+        betMaxButton.addActionListener(e -> {
+            if (businessClosed) {
+                return;
+            }
+
+            bet = gameManager.getPlayer().getMoney();
+
+            advanceTime();
+            updateBetLabel();
+        });
+
+        betPanel.add(betMinButton);
         betPanel.add(betDownButton);
         betPanel.add(betLabel);
         betPanel.add(betUpButton);
+        betPanel.add(betMaxButton);
 
         controlPanel.add(predictionPanel);
         controlPanel.add(betPanel);
