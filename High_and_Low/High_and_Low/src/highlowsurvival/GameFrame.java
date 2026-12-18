@@ -31,7 +31,9 @@ public class GameFrame extends JFrame {
             cardLayout.show(mainPanel, "HIGHLOW");
         });
 
+        StatusPanel[] statusPanelRef = new StatusPanel[1];
         ShopPanel shopPanel = new ShopPanel(gameManager, () -> {
+            statusPanelRef[0].updateDisplay();
             cardLayout.show(mainPanel, "STATUS");
         });
         
@@ -39,6 +41,7 @@ public class GameFrame extends JFrame {
             shopPanel.updateStatusDisplay();
             cardLayout.show(mainPanel, "SHOP");
         }, () -> {});
+        statusPanelRef[0] = statusPanel;
 
         HighLowPanel highLowPanel = new HighLowPanel(gameManager, () -> {
             shopPanel.updateTheftPanel();

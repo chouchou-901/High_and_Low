@@ -17,6 +17,7 @@ public class InitialPanel extends JPanel {
 	private JLabel dayLabel;
 	private JLabel messageLabel;
 	private JLabel moneyLabel;
+	private JPanel itemPanel;
 
 	public InitialPanel(GameManager gameManager, Runnable nextAction) {
 
@@ -30,7 +31,7 @@ public class InitialPanel extends JPanel {
         messageLabel = new JLabel("", SwingConstants.CENTER);
         messageLabel.setFont(new Font("SansSerif", Font.PLAIN, 20));
 
-        JPanel itemPanel = new JPanel(new GridLayout(1, 3, 20, 20));
+        itemPanel = new JPanel(new GridLayout(1, 3, 20, 20));
         itemPanel.setBackground(new Color(245, 245, 245));
 
         JPanel moneyPanel = createItemLabel("所持金", gameManager.getPlayer().getMoney() + "円");
@@ -76,7 +77,7 @@ public class InitialPanel extends JPanel {
         return panel;
     }
     
-    // 画面表示を更新
+ // 画面表示を更新
     public void updateDisplay() {
 
         dayLabel.setText("DAY " + gameManager.getDay());
@@ -88,5 +89,8 @@ public class InitialPanel extends JPanel {
         );
 
         moneyLabel.setText(gameManager.getPlayer().getMoney() + "円");
+
+        // DAY 1だけ初期物資とステータスを表示
+        itemPanel.setVisible(gameManager.getDay() == 1);
     }
 }

@@ -23,6 +23,9 @@ public class StatusPanel extends JPanel {
     private JLabel foodLabel;
     private JLabel waterLabel;
     private JLabel medicineLabel;
+    private JLabel stolenFoodLabel;
+    private JLabel stolenWaterLabel;
+    private JLabel stolenMedicineLabel;
 
     private int selectedItem = -1;
     private Runnable nextDayAction;
@@ -59,16 +62,22 @@ public class StatusPanel extends JPanel {
         statusPanel.add(hydrationLabel);
         statusPanel.add(healthLabel);
 
-        JPanel itemPanel = new JPanel(new GridLayout(4, 1, 5, 5));
+        JPanel itemPanel = new JPanel(new GridLayout(7, 1, 5, 5));
         itemPanel.setBorder(BorderFactory.createTitledBorder("所持品"));
 
         foodLabel = new JLabel();
         waterLabel = new JLabel();
         medicineLabel = new JLabel();
+        stolenFoodLabel = new JLabel();
+        stolenWaterLabel = new JLabel();
+        stolenMedicineLabel = new JLabel();
 
         itemPanel.add(foodLabel);
         itemPanel.add(waterLabel);
         itemPanel.add(medicineLabel);
+        itemPanel.add(stolenFoodLabel);
+        itemPanel.add(stolenWaterLabel);
+        itemPanel.add(stolenMedicineLabel);
 
         centerPanel.add(statusPanel);
         centerPanel.add(itemPanel);
@@ -148,6 +157,9 @@ public class StatusPanel extends JPanel {
         foodLabel.setText("食料：" + player.getFood() + "個");
         waterLabel.setText("水：" + player.getWater() + "個");
         medicineLabel.setText("薬：" + player.getMedicine() + "個");
+        stolenFoodLabel.setText("盗品（食糧）：" + player.getStolenFood() + "個");
+        stolenWaterLabel.setText("盗品（水）：" + player.getStolenWater() + "個");
+        stolenMedicineLabel.setText("盗品（薬）：" + player.getStolenMedicine() + "個");
     }
     
     private void updateSelectionDisplay() {

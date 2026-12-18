@@ -25,6 +25,9 @@ public class ShopPanel extends JPanel {
     private JLabel cartFoodLabel;
     private JLabel cartWaterLabel;
     private JLabel cartMedicineLabel;
+    private JLabel stolenFoodLabel;
+    private JLabel stolenWaterLabel;
+    private JLabel stolenMedicineLabel;
     private JPanel theftPanel;
     private JLabel stealRateLabel;
     private Runnable statusAction;
@@ -271,6 +274,9 @@ public class ShopPanel extends JPanel {
         healthStatusLabel = new JLabel("", SwingConstants.CENTER);
         hungerStatusLabel = new JLabel("", SwingConstants.CENTER);
         hydrationStatusLabel = new JLabel("", SwingConstants.CENTER);
+        stolenFoodLabel = new JLabel("", SwingConstants.CENTER);
+        stolenWaterLabel = new JLabel("", SwingConstants.CENTER);
+        stolenMedicineLabel = new JLabel("", SwingConstants.CENTER);
 
         healthStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
         hungerStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
@@ -281,7 +287,7 @@ public class ShopPanel extends JPanel {
         statusPanel.add(healthStatusLabel);
         
      // 所持品表示パネル
-        JPanel itemPanel = new JPanel(new GridLayout(3, 1, 5, 5));
+        JPanel itemPanel = new JPanel(new GridLayout(6, 1, 5, 5));
         itemPanel.setBackground(Color.WHITE);
         itemPanel.setBorder(
                 BorderFactory.createTitledBorder("所持品"));
@@ -297,6 +303,9 @@ public class ShopPanel extends JPanel {
         itemPanel.add(foodCountLabel);
         itemPanel.add(waterCountLabel);
         itemPanel.add(medicineCountLabel);
+        itemPanel.add(stolenFoodLabel);
+        itemPanel.add(stolenWaterLabel);
+        itemPanel.add(stolenMedicineLabel);
 
         // ステータスを表示
         updateStatusDisplay();
@@ -344,7 +353,7 @@ public class ShopPanel extends JPanel {
 
         cartMedicineLabel.setText(
                 "薬：" + shopManager.getCartMedicine() + "個");
-
+       
         totalLabel.setText(
                 "合計：" + shopManager.getCartTotal() + "円");
     }
@@ -477,6 +486,7 @@ public class ShopPanel extends JPanel {
                 gameManager.getPlayer().getMoney() + "円");
 
         updateTheftPanel();
+        updateStatusDisplay();
     }
     
     // 盗みパネルの表示を更新
@@ -518,5 +528,8 @@ public class ShopPanel extends JPanel {
         foodCountLabel.setText("食糧：" + player.getFood() + "個");
         waterCountLabel.setText("水：" + player.getWater() + "個");
         medicineCountLabel.setText("薬：" + player.getMedicine() + "個");
+        stolenFoodLabel.setText("盗品（食糧）：" + player.getStolenFood() + "個");
+        stolenWaterLabel.setText("盗品（水）：" + player.getStolenWater() + "個");
+        stolenMedicineLabel.setText("盗品（薬）：" + player.getStolenMedicine() + "個");
     }
 }
