@@ -82,9 +82,24 @@ public class ShopManager {
         return true;
     }
     
-    // 盗みの成功率（％）
+ // 盗みの成功率（％）
     public int getStealSuccessRate() {
-        return 100 - gameManager.getDay();
+
+        int day = gameManager.getDay();
+
+        if (day < 10) {
+            return 35;
+        } else if (day < 20) {
+            return 30;
+        } else if (day < 30) {
+            return 25;
+        } else if (day < 50) {
+            return 20;
+        } else if (day < 70) {
+            return 10;
+        } else {
+            return 5;
+        }
     }
 
     public boolean steal(int product) {
