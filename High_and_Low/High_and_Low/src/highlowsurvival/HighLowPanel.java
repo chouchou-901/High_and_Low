@@ -226,33 +226,47 @@ public class HighLowPanel extends JPanel {
         predictionPanel.add(highPanel);
         predictionPanel.add(lowPanel);
 
-        JPanel betPanel = new JPanel();
+        JPanel betPanel = new JPanel(new GridLayout(2, 1, 5, 5));
         betPanel.setBackground(Color.WHITE);
 
-        JButton betDownButton = new JButton("BET -10");
-        JButton betUpButton = new JButton("BET +10");
+        JButton betDownButton = new JButton("BET -10%");
+        JButton betUpButton = new JButton("BET +10%");
         JButton betMinButton = new JButton("MIN");
         JButton betMaxButton = new JButton("MAX");
+        JButton betHalfButton = new JButton("1/2");
 
         betLabel = new JLabel("BET：0円");
         betLabel.setFont(
                 new Font("SansSerif", Font.BOLD, 20));
+        
+        betLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        // BETを10円減らす
+     // BETボタン用パネル
+     JPanel betButtonPanel = new JPanel(new GridLayout(1, 5, 5, 5));
+     betButtonPanel.setBackground(Color.WHITE);
+
+     // BETを10%減らす
         betDownButton.addActionListener(e -> {
             if (businessClosed) {
                 return;
             }
 
             if (bet >= 10) {
-                bet -= 10;
+            	int money = gameManager.getPlayer().getMoney();
+
+            	int change = Math.max(
+            	        10,
+            	        (int) Math.round(money * 0.1 / 10.0) * 10
+            	);
+
+                bet = Math.max(10, bet - change);
             }
 
             advanceTime();
             updateBetLabel();
         });
 
-        // BETを10円増やす
+     // BETを10%増やす
         betUpButton.addActionListener(e -> {
             if (businessClosed) {
                 return;
@@ -260,10 +274,29 @@ public class HighLowPanel extends JPanel {
 
             int money = gameManager.getPlayer().getMoney();
 
-            if (bet + 10 <= money) {
-                bet += 10;
-            } else {
-                bet = money;
+            int change = Math.max(
+                    10,
+                    (int) Math.round(money * 0.1 / 10.0) * 10
+            );
+
+            bet = Math.min(money, bet + change);
+
+            advanceTime();
+            updateBetLabel();
+        });
+        
+     // 所持金の半分をBETする
+        betHalfButton.addActionListener(e -> {
+            if (businessClosed) {
+                return;
+            }
+
+            int money = gameManager.getPlayer().getMoney();
+
+            bet = money / 2;
+
+            if (bet < 10) {
+                bet = Math.min(10, money);
             }
 
             advanceTime();
@@ -294,11 +327,17 @@ public class HighLowPanel extends JPanel {
             updateBetLabel();
         });
 
-        betPanel.add(betMinButton);
-        betPanel.add(betDownButton);
+     // BET金額を上段に配置
         betPanel.add(betLabel);
-        betPanel.add(betUpButton);
-        betPanel.add(betMaxButton);
+
+        // BETボタンを下段に配置
+        betButtonPanel.add(betMinButton);
+        betButtonPanel.add(betDownButton);
+        betButtonPanel.add(betHalfButton);
+        betButtonPanel.add(betUpButton);
+        betButtonPanel.add(betMaxButton);
+
+        betPanel.add(betButtonPanel);
 
         controlPanel.add(predictionPanel);
         controlPanel.add(betPanel);
