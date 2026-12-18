@@ -31,14 +31,14 @@ public class GameFrame extends JFrame {
             cardLayout.show(mainPanel, "HIGHLOW");
         });
 
-        StatusPanel statusPanel = new StatusPanel(gameManager, () -> {
-            cardLayout.show(mainPanel, "SHOP");
-        }, () -> {});
-
         ShopPanel shopPanel = new ShopPanel(gameManager, () -> {
-            statusPanel.updateDisplay();
             cardLayout.show(mainPanel, "STATUS");
         });
+        
+        StatusPanel statusPanel = new StatusPanel(gameManager, () -> {
+            shopPanel.updateStatusDisplay();
+            cardLayout.show(mainPanel, "SHOP");
+        }, () -> {});
 
         HighLowPanel highLowPanel = new HighLowPanel(gameManager, () -> {
             shopPanel.updateTheftPanel();

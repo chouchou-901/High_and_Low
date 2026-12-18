@@ -31,6 +31,9 @@ public class ShopPanel extends JPanel {
     private JButton sellFoodButton;
     private JButton sellWaterButton;
     private JButton sellMedicineButton;
+    private JLabel healthStatusLabel;
+    private JLabel hungerStatusLabel;
+    private JLabel hydrationStatusLabel;
 
     public ShopPanel(GameManager gameManager, Runnable statusAction) {
         this.gameManager = gameManager;
@@ -231,6 +234,7 @@ public class ShopPanel extends JPanel {
             if (shopManager.purchase()) {
 
                 updateCartDisplay();
+                updateStatusDisplay();
 
                 moneyLabel.setText(
                         "所持金：" +
@@ -255,6 +259,27 @@ public class ShopPanel extends JPanel {
         cartPanel.add(resetButton);
         cartPanel.add(purchaseButton);
         
+     // ステータス表示パネル
+        JPanel statusPanel = new JPanel(new GridLayout(4, 1, 5, 5));
+        statusPanel.setBackground(Color.WHITE);
+        statusPanel.setBorder(
+                BorderFactory.createTitledBorder("ステータス"));
+
+        healthStatusLabel = new JLabel("", SwingConstants.CENTER);
+        hungerStatusLabel = new JLabel("", SwingConstants.CENTER);
+        hydrationStatusLabel = new JLabel("", SwingConstants.CENTER);
+
+        healthStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+        hungerStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+        hydrationStatusLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+
+        statusPanel.add(healthStatusLabel);
+        statusPanel.add(hungerStatusLabel);
+        statusPanel.add(hydrationStatusLabel);
+
+        // ステータスを表示
+        updateStatusDisplay();
+        
         // 商品一覧とカートをまとめるパネル
         JPanel centerPanel = new JPanel(new GridLayout(2, 1, 10, 10));
 
@@ -264,6 +289,7 @@ public class ShopPanel extends JPanel {
         // 画面に配置
         add(topPanel, BorderLayout.NORTH);
         add(centerPanel, BorderLayout.CENTER);
+        add(statusPanel, BorderLayout.EAST);
 
         // 購入完了ボタン
         JButton finishButton = new JButton("購入完了");
@@ -380,6 +406,9 @@ public class ShopPanel extends JPanel {
         moneyLabel.setText(
                 "所持金：" +
                 gameManager.getPlayer().getMoney() + "円");
+
+        updateTheftPanel();
+        updateStatusDisplay();
     }
     
  // 盗品を売却する
@@ -434,5 +463,23 @@ public class ShopPanel extends JPanel {
 
         revalidate();
         repaint();
+    }
+    
+ // ステータス表示を更新
+    public void updateStatusDisplay() {
+
+        Player player = gameManager.getPlayer();
+
+        healthStatusLabel.setText(
+                "体力：" + player.getHealth()
+                + " / " + player.getMaxHealth());
+
+        hungerStatusLabel.setText(
+                "空腹度：" + player.getHunger()
+                + " / " + player.getMaxHunger());
+
+        hydrationStatusLabel.setText(
+                "水分量：" + player.getHydration()
+                + " / " + player.getMaxHydration());
     }
 }
